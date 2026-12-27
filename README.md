@@ -1,10 +1,15 @@
-# Moto Razr Mod
+# Moto Razr Mod (English fork)
 
 > **⚠️ Project Status: Maintenance Mode (Development Ended)**
 > Active development and new feature additions have ended. An internal hinge component detached and punctured the inner display from the inside, and I have moved on from using this device. Only critical bug fixes will be addressed going forward.
 
 
-**Author / 製作者: Devola-Sun**
+> **English fork of [Devola-Sun/Motorola-Tweak-Mod](https://github.com/Devola-Sun/Motorola-Tweak-Mod).**
+> The only changes are that English is now the default language of the app, and the README
+> and code comments are fully in English. Japanese, Chinese and Russian are still available
+> under **More → Language**.
+
+**Author: Devola-Sun**
 
 Integrated LSPosed module for the Motorola RazrFold/Signature/Razr (Android 16 / API 36). One
 settings app controls both the Motorola launcher (`com.motorola.launcher3`) and
@@ -34,20 +39,20 @@ host's effective settings can be checked separately from the settings app.
 
 ## Settings screen
 
-The app uses four bottom tabs: **ホーム / 機能 / ログ / その他**.  
-The **機能** tab is the per-app hub for `com.motorola.launcher3` and
+The app uses four bottom tabs: **Home / Features / Log / More**.  
+The **Features** tab is the per-app hub for `com.motorola.launcher3` and
 `com.android.systemui`; tap a row to open its settings menu. Each category opens
 a dedicated settings screen. The restart icon in the toolbar offers the action
 for the current settings screen.
-The **ログ** tab reads the module's logcat output through root and can refresh
+The **Log** tab reads the module's logcat output through root and can refresh
 or clear the displayed view.
 
 ### Update suggestions
 
-**その他 → アップデート → アップデートを自動確認** is enabled by default,
+**More → Updates → Automatically check for updates** is enabled by default,
 including for existing installs. On opening/resuming the settings app, it checks
 the latest stable release of `Devola-Sun/Motorola-Tweak-Mod` on GitHub. A newer
-version offers **GitHubで確認** or **あとで**; the former opens that release page.
+version offers **View on GitHub** or **Later**; the former opens that release page.
 The newest numeric stable version is selected from the 100 most recent GitHub
 releases, independently of GitHub's `latest` designation and publication order.
 Drafts and prereleases are excluded. Checks are cached in memory for 15 minutes
@@ -55,7 +60,7 @@ Drafts and prereleases are excluded. Checks are cached in memory for 15 minutes
 foreground. A different newer version is eligible for a prompt immediately after
 it is fetched, even if a previous release was already suggested. The same release
 can be suggested again after six hours; rotations/resumes do not spam dialogs.
-**今すぐ確認 / Check now** bypasses both cache and prompt suppression, works with
+**Check now** bypasses both cache and prompt suppression, works with
 automatic checks disabled, and reports up-to-date and network/API failure results.
 Automatic failures remain silent. These are in-app dialogs, not background/system
 notifications. Disabling the switch persists across restarts and suppresses
@@ -76,7 +81,7 @@ automatic checks and pending automatic suggestions immediately.
 The restart action automatically clears the icon cache when `icon_shape`
 changed since the last applied value.
 
-**フォルダをリキッドグラス調にする** keeps folder previews glass-styled and adds
+**Liquid Glass folders** keeps folder previews glass-styled and adds
 an open-folder container using the shared notification/control-center optical
 material. Fullscreen folders draw this container on their content background,
 ignoring the stock background's intentional zero alpha; the Folder view still
@@ -91,7 +96,7 @@ other paged views remain untouched. Glass drawing and its outline also clamp
 to a square independently of measurement, preventing stale portrait bounds from
 producing a tall container if a vendor grid API is unavailable.
 
-**通知・コントロールセンター・フォルダの背景ブラー** reuses the existing
+**Notification, control center and folder background blur** reuses the existing
 `cc_background_blur_percent` setting for all three surfaces. Folder opening and
 closing use the launcher's native background-blur animation scaled by that
 percentage (100 = native strength, 0 = no blur), independently of the folder
@@ -99,7 +104,7 @@ glass toggle. Changes take effect on the next folder opening. Zero-progress
 cleanup and unrelated floating sheets remain native. The native all-apps folder
 blur capability is no longer forcibly disabled.
 
-**ホーム画面グリッド → グリッドのセルを正方形にする** uses square home-screen
+**Home screen grid → Square grid cells** uses square home-screen
 cells for icons, folders and widget spans. The selected row/column counts are
 preserved; unused space is balanced above/below and beside the grid. Dock, app drawer
 and opened-folder cells retain their own layout. Fold/unfold, dragging, labels
@@ -134,7 +139,7 @@ KernelSU/SukiSU/Magisk if `su` is hidden from its process.
 | `lock_pin_auto_confirm` | `false` | Hide device PIN confirmation and submit only at the selected length; known length mismatches stay stock |
 | `lock_pin_length` | `6` | Selected numeric device PIN length, 4..16 |
 
-**ロック画面のPIN入力 → 指定桁数で自動確定** is opt-in. Select the length of
+**Lock screen → PIN auto-confirm at the selected length** is opt-in. Select the length of
 the existing PIN, enable the switch and restart SystemUI. This does not change
 the device credential. Only the AOSP `KeyguardPINViewController` path is supported;
 SIM PIN/PUK and text-password controllers are excluded. Known mismatched
@@ -150,7 +155,7 @@ failed-attempt accounting are unchanged. Disable and restart SystemUI to restore
 stock behavior. Device verification is still required for 4/6-digit PINs,
 incorrect PINs, lockout, reboot, user changes and fold/unfold.
 
-**ロック画面 → 再生カードをコンパクト化** is opt-in and also controls expanded
+**Lock screen → Compact playback card** is opt-in and also controls expanded
 Dynamic Island-style playback popups (no separate switch).
 Restart SystemUI after changing it. Supported AOSP lock-screen playback cards use
 plain dark backdrop blur (without reflective edges) when Liquid glass is off,
@@ -208,7 +213,7 @@ retains the native popup layout and its decorative artwork overlay. Unsupported
 layouts remain native. Verify vendor popup recognition, open/close animations,
 seeking, track changes, and transitions to keyguard/QS on the device.
 
-**ロック画面 → ロック画面の時計 → 時計をリキッドガラス調にする** is opt-in.
+**Lock screen → Lock screen clock → Liquid glass clock** is opt-in.
 Restart SystemUI from the top-right menu after changing it. An AGSL RenderEffect
 on a separate glyph RenderNode shades the existing digits with translucent gradients and reflective edges;
 it does not capture, blur or refract the wallpaper. Timekeeping, font, size,
@@ -225,7 +230,7 @@ Logs distinguish compiled shader, discovered clock hosts/digits and rendered fra
 The scope/policy unit tests do not exercise the GPU shader: verify appearance,
 AOD transitions, clock-style/font changes, notifications, and fold/unfold on device.
 
-The **ロック画面の時計 → 大きな時計を維持（試験的）** option supports the
+The **Lock screen clock → Keep large clock (experimental)** option supports the
 reference ROM's reactive `KeyguardClockInteractor` / `KeyguardClockViewModel`
 size streams, with legacy controller fallbacks. Restart SystemUI after enabling
 or disabling it. Only explicitly registered clock-size/centering StateFlows are
@@ -257,19 +262,19 @@ media play/pause, expanded notifications and scrolling, unlock/bouncer,
 always-on display, and fold/unfold. Check `LockClock` log entries for missing
 compatibility entry points; missing hooks leave the original behavior intact.
 
-The **ステータスバーの並び替え** section lets you drag status bar elements within the
+The **Status bar order** section lets you drag status bar elements within the
 left or right group and move them to the other side with the ⇄ button. The
 clock, notification icons, ongoing activity, user switcher, battery, Wi-Fi, and
 mobile signal are listed separately; Wi-Fi and mobile are ordered inside the
 status icon cluster, while the battery is placed independently. Restart
 SystemUI after changing the order.
 
-**SystemUI → ステータスバー → 通知アイコンを非表示** hides the notification icons
+**SystemUI → Status bar → Hide notification icons** hides the notification icons
 in the collapsed status bar without removing notifications from the shade.
 It is off by default. After turning it on or off, open the restart menu in the
-toolbar and choose **SystemUIを再起動して反映**.
+toolbar and choose **Restart SystemUI to apply**.
 
-**通知・メディアカード → サイレント通知を格納しない** is opt-in. It moves
+**Notifications & media cards → Don't collapse silent notifications** is opt-in. It moves
 the ROM's minimized notification section into the regular silent-card section
 and disables minimized row presentation. Notification sound/vibration, channel
 importance, DND, privacy and dismissal policies are unchanged. Restart SystemUI
@@ -281,7 +286,7 @@ native limit takes precedence. Keyguard and doze limits are not lifted by this
 option. This does not prevent ordinary
 off-screen notifications from entering the scrolling notification shelf.
 
-**ロック画面のショートカット → ショートカットの背景をリキッドグラスにする**
+**Lock screen shortcuts → Liquid glass shortcut backgrounds**
 controls the bottom-left and bottom-right shortcut backgrounds. Phone and Bluetooth
 device battery widgets below the clock use their stock backgrounds regardless of
 this switch. Turning the switch off restores the stock shortcut backgrounds.
@@ -398,12 +403,12 @@ connection with the software or the use or other dealings in the software.
 Only install builds obtained from this repository's
 [Releases](https://github.com/Devola-Sun/Motorola-Tweak-Mod/releases) page.
 
-### 免責事項
+### Disclaimer (original Japanese notice)
 
-本プロジェクトは非公式のコミュニティ製 MOD であり、Motorola / Lenovo /
-Google / LSPosed とは一切関係ありません。本モジュールの使用は**自己責任**
-で行ってください。LSPosed によるシステムプロセスのフックは、ブートループ、
-UI のクラッシュ、データ損失、端末が起動しなくなる等の症状を引き起こす
-可能性があります。導入前にバックアップと復旧手段（fastboot / カスタム
-リカバリ）を必ず用意してください。本ソフトウェアは無保証で提供され、
-作者は一切の責任を負いません。
+This project is an unofficial, community-made MOD and is not related to Motorola / Lenovo /
+Google / LSPosed in any way. Use this module **at your own risk**.
+Hooking system processes with LSPosed can cause boot loops,
+UI crashes, data loss, or a device that no longer boots.
+Before installing, make sure you have a backup and a recovery method (fastboot /
+custom recovery). This software is provided without warranty,
+and the author assumes no responsibility whatsoever.

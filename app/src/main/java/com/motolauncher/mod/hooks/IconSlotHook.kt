@@ -9,7 +9,7 @@ import com.highcapable.yukihookapi.hook.type.java.StringClass
 
 object IconSlotHook : YukiBaseHooker() {
 
-    // 非表示対象スロット一覧（Motorola固有スロット含む）
+    // List of slots to hide (including Motorola-specific slots)
     private val hiddenSlots = setOf(
         "volte",
         "vowifi",
@@ -49,7 +49,7 @@ object IconSlotHook : YukiBaseHooker() {
             }
         }
 
-        // 2. Motorola ImsIconController: IMS / VoLTE / VoWiFi / HD 通話アイコン更新のインターセプト
+        // 2. Motorola ImsIconController: intercept IMS / VoLTE / VoWiFi / HD call icon updates
         findClass("com.android.systemui.statusbar.connectivity.ImsIconController").hook {
             injectMember {
                 method {
@@ -69,12 +69,12 @@ object IconSlotHook : YukiBaseHooker() {
                         }
                     } catch (_: Throwable) {
                     }
-                    resultNull() // 描画処理自体をスキップ
+                    resultNull() // skip the drawing itself
                 }
             }
         }
 
-        // 3. MotoDualMobileIconBinder: デュアルSIMモバイルアイコン内のVoLTE/HDビューを非表示化
+        // 3. MotoDualMobileIconBinder: hide VoLTE/HD views inside the dual-SIM mobile icon
         findClass("com.android.systemui.statusbar.pipeline.mobile.ui.binder.MotoDualMobileIconBinder").hook {
             injectMember {
                 method {
@@ -93,7 +93,7 @@ object IconSlotHook : YukiBaseHooker() {
             }
         }
 
-        // 4. MotoMobileIconBinder: シングルSIM（Motorolaカスタム）モバイルアイコン内のVoLTE/HDビューを非表示化
+        // 4. MotoMobileIconBinder: hide VoLTE/HD views inside the single-SIM (Motorola custom) mobile icon
         findClass("com.android.systemui.statusbar.pipeline.mobile.ui.binder.MotoMobileIconBinder").hook {
             injectMember {
                 method {
@@ -112,7 +112,7 @@ object IconSlotHook : YukiBaseHooker() {
             }
         }
 
-        // 5. MobileIconBinder: 標準モバイルアイコン内のサブビュー走査
+        // 5. MobileIconBinder: scan subviews inside the standard mobile icon
         findClass("com.android.systemui.statusbar.pipeline.mobile.ui.binder.MobileIconBinder").hook {
             injectMember {
                 method {
@@ -133,7 +133,7 @@ object IconSlotHook : YukiBaseHooker() {
     }
 
     /**
-     * Viewツリー内を再帰走査し、VoLTE / VoWiFi / HD通話 / IMSに関連するViewを探索して GONE に設定
+     * Recursively walk the view tree, find views related to VoLTE / VoWiFi / HD calling / IMS and set them GONE
      */
     fun hideVolteViews(view: View) {
         if (view is ViewGroup) {

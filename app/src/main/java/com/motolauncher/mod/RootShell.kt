@@ -30,7 +30,7 @@ object RootShell {
                 failure = error
             }
         }
-        throw IOException("suを起動できません。KernelSU / SukiSU / Magiskでこのアプリのroot権限を許可し、アプリを開き直してください。", failure)
+        throw IOException("Unable to start su. Grant root access to this app in KernelSU / SukiSU / Magisk, then reopen the app.", failure)
     }
 
     fun run(command: String, callback: (success: Boolean, output: String) -> Unit) {

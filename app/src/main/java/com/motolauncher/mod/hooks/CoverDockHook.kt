@@ -863,14 +863,14 @@ object CoverDockHook : YukiBaseHooker() {
     }
 
     /**
-     * 画面幅（px / dp）に基づくカバースクリーン（外側画面）判定（displayId 非依存）:
-     * - Motorola Razr Fold 実機値:
-     *   - カバースクリーン（閉じた状態）: 幅 `1080px` (`1080x2520`, `swDp = 411`), `Hotseat.isBgVisible() = false`
-     *   - インナースクリーン（開いた状態）: 幅 `2232px` / `2484px` (`2232x2484`, `swDp = 850`), `Hotseat.isBgVisible() = true`
+     * Cover screen (outer display) detection based on screen width (px / dp; displayId independent):
+     * - Motorola Razr Fold real-device values:
+     *   - Cover screen (closed): width `1080px` (`1080x2520`, `swDp = 411`), `Hotseat.isBgVisible() = false`
+     *   - Inner screen (open): width `2232px` / `2484px` (`2232x2484`, `swDp = 850`), `Hotseat.isBgVisible() = true`
      * - Motorola Razr Flip (Clamshell):
-     *   - カバースクリーン: 幅 `1056〜1272px` (`swDp < 600`)
-     * - View 幅・WindowMetrics 幅・Display 幅・DeviceProfile 幅・Resources 幅のいずれかが
-     *   `1500px` 以上（または `600dp` 以上）の場合は即座に `INNER` と判定し描画しない。
+     *   - Cover screen: width `1056-1272px` (`swDp < 600`)
+     * - If any of the View, WindowMetrics, Display, DeviceProfile or Resources width is
+     *   `1500px` or more (or `600dp` or more), immediately treat it as `INNER` and do not draw.
      */
     private fun resolveScreenState(hotseat: View, candidateWidthPx: Int? = null): ScreenState {
         return try {
@@ -965,8 +965,8 @@ object CoverDockHook : YukiBaseHooker() {
                 return ScreenState.UNINITIALIZED
             }
 
-            // Hotseat#isBgVisible() が true の場合は Launcher3 標準の Dock 背景 (mBgView) が
-            // 有効なメイン（インナー）画面であるため、二重描画を防ぐため INNER とする。
+            // When Hotseat#isBgVisible() is true, the standard Launcher3 dock background (mBgView)
+            // is active, meaning this is the main (inner) screen; treat it as INNER to prevent double drawing.
             val stockBgVisible = invokeIsBgVisible(hotseat)
             if (stockBgVisible == true) {
                 return ScreenState.INNER

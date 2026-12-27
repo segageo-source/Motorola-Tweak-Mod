@@ -708,7 +708,7 @@ internal object CompactControlCenterLayout {
             isEnabled = true
             isSelected = Settings.System.getInt(context.contentResolver, Settings.System.ACCELEROMETER_ROTATION, 0) != 0
             alpha = 1f
-            setControlLabel("quick_settings_rotation_unlocked_label", "自動回転")
+            setControlLabel("quick_settings_rotation_unlocked_label", "Auto-rotate")
             setControlIcon(listOf("ic_qs_auto_rotate", "ic_qs_rotation_unlocked", "ic_qs_auto_rotate_animation"))
             updateBackground()
         }

@@ -1435,7 +1435,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 強制出力: crash buffer + LSPosed module logs to /sdcard/Download/Errorlog
+     * Force-output: crash buffer + LSPosed module logs to /sdcard/Download/Errorlog
      * so every hook error can be diagnosed later.
      */
     private fun forceErrorLogDump(showToast: Boolean = true) {

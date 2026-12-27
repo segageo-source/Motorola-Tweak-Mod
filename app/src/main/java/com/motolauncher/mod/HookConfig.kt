@@ -200,7 +200,7 @@ object HookConfig {
      */
     /** Display language ("ja" / "en" / "zh-CN" / "ru"). */
     const val KEY_APP_LANGUAGE: String = "app_language"
-    const val DEFAULT_APP_LANGUAGE: String = "ja"
+    const val DEFAULT_APP_LANGUAGE: String = "en"
 
     const val KEY_AUTO_UPDATE_CHECK: String = "auto_update_check"
     const val DEFAULT_AUTO_UPDATE_CHECK: Boolean = true

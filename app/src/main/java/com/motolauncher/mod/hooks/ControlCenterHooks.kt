@@ -58,10 +58,10 @@ object ControlCenterHooks : YukiBaseHooker() {
     override fun onHook() {
         val classLoader = appClassLoader ?: return
 
-        // 1. スライダー左右反転 (Brightness & Volume Swap: 左: 明るさ, 右: 音量 + 高さ同期)
+        // 1. Swap sliders left/right (Brightness & Volume Swap: left: brightness, right: volume + height sync)
         hookSliderSwap(classLoader)
 
-        // 2. iOS 15 風 2×2 通信カード (2x2 グリッド + 機内モードボタン追加)
+        // 2. iOS 15-style 2×2 connectivity card (2x2 grid + added airplane-mode button)
         hookConnectivityCard(classLoader)
 
         CompactControlCenterLayout.install(classLoader, ::compactLayoutEnabled) { panel, height ->
@@ -266,7 +266,7 @@ object ControlCenterHooks : YukiBaseHooker() {
                 }
             )
 
-            // 下部 QS タイル設定フック: 固定通信カードおよび機内モードの重複を除外
+            // Bottom QS tile settings hook: exclude the fixed connectivity card and the duplicate airplane-mode tile
             XposedHelpers.findAndHookMethod(
                 controllerClass,
                 "setTiles",

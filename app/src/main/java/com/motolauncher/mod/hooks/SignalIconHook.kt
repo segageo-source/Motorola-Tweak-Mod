@@ -40,11 +40,11 @@ object SignalIconHook : YukiBaseHooker() {
     }
 
     /**
-     * SignalDrawable の描画処理およびレベル変更処理をフック
+     * Hook SignalDrawable drawing and level-change handling
      */
     private fun hookSignalDrawable() {
         findClass("com.android.settingslib.graph.SignalDrawable").hook {
-            // コンストラクタで LevelListDrawable をラップ
+            // Wrap LevelListDrawable in the constructor
             injectMember {
                 allConstructors()
                 afterHook {
@@ -60,7 +60,7 @@ object SignalIconHook : YukiBaseHooker() {
                 }
             }
 
-            // onLevelChange のフック（レベル変更検知）
+            // Hook onLevelChange (detect level changes)
             injectMember {
                 method {
                     name = "onLevelChange"
@@ -73,7 +73,7 @@ object SignalIconHook : YukiBaseHooker() {
                 }
             }
 
-            // setLevel のフック（確実なレベル更新検知）
+            // Hook setLevel (reliable level-update detection)
             injectMember {
                 method {
                     name = "setLevel"
@@ -86,7 +86,7 @@ object SignalIconHook : YukiBaseHooker() {
                 }
             }
 
-            // draw のフック（iOS風 4本バーセルラーアイコンを描画）
+            // Hook draw (draw the iOS-style 4-bar cellular icon)
             injectMember {
                 method {
                     name = "draw"
@@ -99,7 +99,7 @@ object SignalIconHook : YukiBaseHooker() {
                     val canvas = args(0).any() as? Canvas ?: return@beforeHook
                     if (d.bounds.isEmpty) return@beforeHook
 
-                    // d.level (Drawable.getLevel()) から直接正確なレベルを取得
+                    // Read the exact level directly from d.level (Drawable.getLevel())
                     val rawLevel = d.level
                     val level = if (rawLevel != 0) (rawLevel and 0xFF).coerceIn(0, 4) else currentCellularLevel
 
@@ -127,7 +127,7 @@ object SignalIconHook : YukiBaseHooker() {
                         iosDrawable.draw(canvas)
                     }
 
-                    // 本来のSignalDrawable描画をスキップ
+                    // Skip the original SignalDrawable drawing
                     resultNull()
                 }
             }
@@ -135,8 +135,8 @@ object SignalIconHook : YukiBaseHooker() {
     }
 
     /**
-     * Motorola独自仕様の isShowSeparatedSignal() をフックし、SignalDrawable経由の描画へ一本化
-     * さらに toSignalDrawableState の呼び出しから最新レベルを追跡
+     * Hook Motorola's proprietary isShowSeparatedSignal() to unify drawing through SignalDrawable
+     * Also track the latest level from toSignalDrawableState calls
      */
     private fun hookCellularSeparatedSignal() {
         findClass("com.android.systemui.statusbar.pipeline.mobile.domain.model.SignalIconModel\$Cellular").hook {
@@ -171,7 +171,7 @@ object SignalIconHook : YukiBaseHooker() {
     }
 
     /**
-     * WifiViewModel の最新 Wi-Fi レベル (0..4) を追跡
+     * Track the latest Wi-Fi level (0..4) from WifiViewModel
      */
     private fun hookWifiViewModel() {
         findClass("com.android.systemui.statusbar.pipeline.wifi.ui.viewmodel.WifiViewModel\$wifiIcon\$1").hook {
@@ -199,7 +199,7 @@ object SignalIconHook : YukiBaseHooker() {
     }
 
     /**
-     * IconViewBinder.bind で wifi_signal にアイコンがバインドされた直後に iOS風扇型Wi-Fi に差し替え
+     * Replace with the iOS-style fan Wi-Fi icon right after IconViewBinder.bind binds an icon to wifi_signal
      */
     private fun hookIconViewBinder() {
         findClass("com.android.systemui.common.ui.binder.IconViewBinder").hook {
@@ -246,11 +246,11 @@ object SignalIconHook : YukiBaseHooker() {
     }
 
     /**
-     * ImageView への直接設定に対するインターセプト
+     * Intercept direct settings on ImageView
      */
     private fun hookImageView() {
         ImageViewClass.hook {
-            // setImageLevel のフック（SystemUIが直接 setImageLevel を呼んだ場合の追従）
+            // Hook setImageLevel (follow when SystemUI calls setImageLevel directly)
             injectMember {
                 method {
                     name = "setImageLevel"
@@ -280,7 +280,7 @@ object SignalIconHook : YukiBaseHooker() {
                 }
             }
 
-            // setImageResource のフック
+            // Hook setImageResource
             injectMember {
                 method {
                     name = "setImageResource"
@@ -324,7 +324,7 @@ object SignalIconHook : YukiBaseHooker() {
                 }
             }
 
-            // setImageDrawable のフック (wifi_signal のみ)
+            // Hook setImageDrawable (wifi_signal only)
             injectMember {
                 method {
                     name = "setImageDrawable"

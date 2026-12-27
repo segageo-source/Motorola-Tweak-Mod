@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="three_column_title">三点メニューに3画面整列を追加（実験的）</string>
+    <string name="three_column_desc">展開した横画面で、全画面アプリの三点メニューから3画面整列を開始します。起動済みの分割対応アプリを右端、中央の順に選ぶと、3つのアプリをまとめて配置します。標準の2分割や表示密度は変更しません。初回導入はソフトリブートが必要です。</string>
+    <string name="inner_snap_title">インナースクリーンの左右寄せボタン</string>
+    <string name="inner_snap_desc">展開時の余白に左・中央・右へ移動するボタンを表示します（既定OFF）。上下に余白がある全画面アプリでは上・中央・下へ切り替わります。48dp以上の余白があるフォーカス中のアプリが対象で、設定などの埋め込み分割ペインは対象外です。初回導入はAndroidスコープを有効にして再起動してください。未対応ROMでは表示しません。</string>
+    <string name="inner_snap_mode_title">左右寄せの適用対象</string>
+    <string name="inner_snap_mode_letterbox">レターボックスのみ</string>
+    <string name="inner_snap_mode_freeform">フリーフォームのみ</string>
+    <string name="inner_snap_mode_both">両方</string>
+    <string name="inner_snap_double_tap_title">余白のダブルタップでも移動</string>
+    <string name="inner_snap_double_tap_desc">レターボックスのシステム標準リーチビリティ操作を有効にします。単タップの横取りはしません。対応ROMのみ。ボタン操作はこの設定に関係なく利用できます。</string>
+    <string name="inner_snap_move_left">左に寄せる</string>
+    <string name="inner_snap_move_right">右に寄せる</string>
+    <string name="inner_snap_move_top">上に寄せる</string>
+    <string name="inner_snap_move_bottom">下に寄せる</string>
+    <string name="inner_snap_move_center">中央に寄せる</string>
+    <string name="three_column_action_start">⊞ 3画面整列</string>
+    <string name="three_column_action_roll">⇄ カラムを入れ替え</string>
+    <string name="three_column_action_exit">3画面整列を解除</string>
+    <string name="three_column_choose_right">右端のアプリを選択</string>
+    <string name="three_column_choose_center">中央のアプリを選択</string>
+    <string name="three_column_window_label">%1$s（ウィンドウ %2$d）</string>
+    <string name="three_column_initializing">3画面選択の初期化が完了していません</string>
+    <string name="three_column_hooks_unavailable">この環境では3画面選択のフックを読み込めません</string>
+    <string name="three_column_environment_unavailable">3画面選択の利用条件を確認できません</string>
+    <string name="three_column_use_unfolded_landscape">展開した横画面で操作してください</string>
+    <string name="three_column_not_ready">純正3画面分割の準備ができていません</string>
+    <string name="three_column_wait_transition">画面の切り替えが終わってから、もう一度お試しください</string>
+    <string name="three_column_group_unavailable">この3画面整列は操作できません</string>
+    <string name="three_column_action_failed">純正3画面の操作を開始できませんでした</string>
+    <string name="three_column_already_running">3画面選択または整列を実行中です</string>
+    <string name="three_column_native_disabled">純正の3画面分割が有効になっていません</string>
+    <string name="three_column_exit_current_split">現在の分割を終了してから、もう一度お試しください</string>
+    <string name="three_column_require_fullscreen">分割できる全画面アプリから操作してください</string>
+    <string name="three_column_enter_failed">3画面整列を開始できませんでした</string>
+    <plurals name="three_column_need_more_windows">
+        <item quantity="other">3画面整列には、分割できるウィンドウをあと%1$dつ開いてください</item>
+    </plurals>
+    <string name="section_updates_title">アップデート</string>
+    <string name="pref_auto_update_check_title">アップデートを自動確認</string>
+    <string name="pref_auto_update_check_desc">アプリを開いたときにGitHubの正式リリースを確認します。未更新の場合は6時間後から再び案内します。バックグラウンド通知ではありません。</string>
+    <string name="update_check_now">今すぐ確認</string>
+    <string name="update_checking">GitHubのリリースを確認中…</string>
+    <string name="update_latest">現在のバージョンで利用できる新しい正式リリースはありません。</string>
+    <string name="update_check_failed">更新を確認できませんでした。通信状態やGitHubのアクセス制限を確認して再試行してください。</string>
+    <string name="update_available_title">アップデートがあります</string>
+    <string name="update_available_message">新しい正式リリースが公開されています。\n\n現在: %1$s\n最新: %2$s\n\nGitHubのリリースページから更新できます。</string>
+    <string name="update_open_release">GitHubで確認</string>
+    <string name="update_later">あとで</string>
+    <string name="update_open_failed">リリースページを開けませんでした。ブラウザを確認してください。</string>
+    <string name="app_name">MockingBatwing</string>
+    <string name="app_tagline">Launcher &amp; SystemUI</string>
+    <string name="creator_credit">製作者: Devola-Sun</string>
+    <string name="creator_credit_short">Devola-Sun</string>
+    <string name="xposed_description">MockingBatwing — Motorola Razr launcher + SystemUI + System Framework customization (LSPosed): icons, grid, labels, status bar, control center, CorePatch, and launcher layout backup/restore.</string>
+
+    <string name="settings_title">MockingBatwing</string>
+    <string name="settings_subtitle">ランチャーとSystemUIの設定を1画面で管理します。設定は共有Preferencesに保存されます。</string>
+    <string name="settings_activation_hint">LSPosedでモジュールを有効化し、スコープに com.motorola.launcher3 と com.android.systemui を追加してください。初回は端末の再起動が必要です。</string>
+
+    <!-- Bottom navigation and page headers -->
+    <string name="nav_home">ホーム</string>
+    <string name="nav_features">機能</string>
+    <string name="nav_log">ログ</string>
+    <string name="nav_appearance">外観</string>
+    <string name="nav_systemui">SystemUI</string>
+    <string name="nav_more">その他</string>
+
+    <string name="page_home_title">MockingBatwing</string>
+    <string name="page_home_subtitle">Launcher &amp; SystemUI tweaks</string>
+    <string name="page_features_title">機能</string>
+    <string name="page_features_subtitle">カテゴリごとの設定</string>
+    <string name="section_lock_screen_title">ロック画面</string>
+    <string name="page_lock_screen_subtitle">時計・再生カード・PIN入力・ショートカット</string>
+    <string name="feature_lock_screen_desc">時計・通知の配置・再生カード・PIN自動確定・ショートカット・カメラ起動</string>
+    <string name="page_log_title">ログ</string>
+    <string name="page_log_subtitle">モジュールの動作ログ</string>
+    <string name="page_launcher_title">Moto Launcher</string>
+    <string name="page_launcher_subtitle">アイコン・ラベル・フォルダ・グリッド</string>
+    <string name="page_appearance_title">外観</string>
+    <string name="page_appearance_subtitle">アイコン・ラベル・フォルダ・グリッド</string>
+    <string name="page_systemui_title">SystemUI</string>
+    <string name="page_systemui_subtitle">ステータスバーとコントロールセンター</string>
+    <string name="page_more_title">その他</string>
+    <string name="page_more_subtitle">バックアップ・キャッシュ・モジュール情報</string>
+
+    <!-- Features / per-app settings -->
+    <string name="features_intro">設定したいカテゴリを選択してください。各カードから専用の設定画面を開けます。</string>
+    <string name="feature_launcher_title">Moto Launcher</string>
+    <string name="feature_launcher_package">com.motorola.launcher3</string>
+    <string name="feature_launcher_desc">アイコン形状・ラベル・フォルダ・ホームグリッド・ウィジェットのリサイズ</string>
+    <string name="feature_systemui_title">SystemUI</string>
+    <string name="feature_systemui_package">com.android.systemui</string>
+    <string name="feature_systemui_desc">ステータスバー・通知とメディア・コントロールセンター</string>
+    <string name="feature_open_settings">設定を開く</string>
+    <string name="feature_scope_title">LSPosed スコープ</string>
+    <string name="feature_scope_summary">com.motorola.launcher3\ncom.android.systemui\nandroid</string>
+    <string name="feature_scope_hint">実際にフックが読み込まれているスコープを検出して表示しています。</string>
+    <string name="feature_scope_none">現在フックが有効なスコープはありません（モジュール無効またはスコープ未設定）</string>
+    <string name="icon_shape_system">システム既定</string>
+    <string name="icon_shape_squircle">角丸四角形</string>
+    <string name="icon_shape_circle">円形</string>
+    <string name="icon_shape_square">正方形</string>
+    <string name="icon_shape_diamond">ひし形</string>
+
+    <string name="feature_launcher_summary">グリッド %1$s ・ Dock %2$d ・ フォルダ %3$s</string>
+    <string name="feature_systemui_summary">秒表示 %1$s ・ iOSアイコン %2$s ・ 並び替え %3$s</string>
+    <string name="feature_framework_title">System Framework</string>
+    <string name="feature_framework_package">android</string>
+    <string name="feature_framework_desc">FLAG_SECURE無効化・シャッター音無効化・署名検証バイパス・ダウングレード許可</string>
+    <string name="feature_framework_summary">FLAG_SECURE %1$s ・ シャッター音無効 %2$s ・ 署名バイパス %3$s ・ ダウングレード %4$s</string>
+    <string name="page_framework_title">System Framework</string>
+    <string name="page_framework_subtitle">システムフレームワーク設定</string>
+    <string name="feature_order_custom">カスタム</string>
+    <string name="feature_order_default">既定</string>
+
+    <!-- Log -->
+    <string name="log_section_title">モジュールログ</string>
+    <string name="log_section_desc">Launcher / SystemUI のフックログを表示します。更新ボタンで最新の内容を読み込みます。</string>
+    <string name="log_refresh">更新</string>
+    <string name="log_clear_view">表示をクリア</string>
+    <string name="log_empty">ログはありません。</string>
+    <string name="log_loading">ログを読み込んでいます…</string>
+    <string name="log_root_hint">ログの取得には root（su）を使用します。</string>
+    <string name="log_root_error">ログを取得できませんでした: %1$s</string>
+    <string name="log_line_count">%1$d 行</string>
+
+    <!-- Widget resize -->
+    <string name="widget_free_resize_title">ウィジェットを自由にリサイズ</string>
+    <string name="widget_free_resize_summary">長押し時のリサイズ制限を解除し、1セル単位でサイズを変更できるようにします。</string>
+
+    <!-- Cover-screen Dock -->
+    <string name="section_cover_dock">カバースクリーンDock</string>
+    <string name="cover_dock_enable_title">カバースクリーンにDockを表示</string>
+    <string name="cover_dock_enable_summary">外側ディスプレイにHotseatを表示します。</string>
+    <string name="cover_dock_floating_island_title">Floating Island Dock（左右マージン付き角丸ドック）</string>
+    <string name="cover_dock_floating_island_summary">カバースクリーンのみ。背景に左右20dp以上の余白と28dpの角丸を適用します。横幅・高さの設定を流用し、アイコン数と配置領域は変更しません。</string>
+    <string name="cover_dock_frost_title">Dockをフロストガラス調にする</string>
+    <string name="cover_dock_liquid_glass_title">Dockをリキッドグラス調にする</string>
+    <string name="cover_dock_liquid_glass_summary">カバーDockを透明感のあるグラデーションと縁の反射でガラス調にします。フロストガラスとは同時に有効にできません。</string>
+    <string name="section_main_dock">メインディスプレイのDock</string>
+    <string name="main_dock_frost_title">Dockをフロストガラス調にする</string>
+    <string name="main_dock_liquid_glass_title">Dockをリキッドグラス調にする</string>
+    <string name="main_dock_glass_summary">どちらかを有効にすると純正Dock背景を透明化し、同じ位置・サイズにガラス調背景を表示します。フロストとリキッドは排他切替です。両方オフで純正背景に戻ります。壁紙の実ブラーは行いません。</string>
+    <string name="folder_liquid_glass_title">フォルダをリキッドグラス調にする</string>
+    <string name="folder_liquid_glass_summary">フォルダアイコンをガラス調にし、開いたフォルダに通知・コントロールセンターと共通の質感のコンテナを追加します。背景ブラーは共通スライダーに連動します。</string>
+    <string name="cover_dock_frost_summary">カバースクリーンのDock背景を半透明グラデーションと薄い境界線ですりガラス調にします。壁紙の実ブラーは行わず、アイコンもぼかしません。</string>
+    <string name="cover_dock_height_title">Dock背景の高さ</string>
+    <string name="cover_dock_width_title">Dock背景の横幅</string>
+    <string name="cover_dock_size_title">Dockのサイズ</string>
+    <string name="cover_dock_percent_format">%1$d%%</string>
+
+    <!-- Home -->
+    <string name="home_badge">LSPOSED MODULE</string>
+    <string name="home_status_title">モジュールは準備完了です</string>
+    <string name="home_status_summary">設定は変更と同時に保存されます。反映には対象プロセスの再起動が必要です。</string>
+    <string name="home_scope_title">LSPosed スコープ</string>
+    <string name="home_scope_summary">com.motorola.launcher3\ncom.android.systemui\nandroid</string>
+    <string name="home_scope_hint">実際にフックが読み込まれているスコープを検出して表示しています。</string>
+    <string name="about_scope_body_dynamic">LSPosed スコープ（検出済み）\n%1$s</string>
+    <string name="home_overview_title">現在の設定</string>
+    <string name="home_overview_grid">グリッド</string>
+    <string name="home_overview_dock">Dock</string>
+    <string name="home_overview_folder">フォルダ</string>
+    <string name="home_quick_actions">クイック操作</string>
+    <string name="home_open_appearance">外観設定を開く</string>
+    <string name="home_open_systemui">SystemUI設定を開く</string>
+    <string name="home_footer">MockingBatwing %1$s · LSPosed module · Devola-Sun</string>
+    <string name="app_version_format">v%1$s</string>
+    <string name="value_on">ON</string>
+    <string name="value_off">OFF</string>
+    <string name="value_grid_format">%1$d × %2$d</string>
+    <string name="value_dock_format">%1$d 個</string>
+
+    <!-- Appearance -->
+    <string name="section_appearance">アイコンとラベル</string>
+    <string name="hide_labels_title">アイコンラベルを非表示</string>
+    <string name="hide_labels_summary">Workspace・All Apps・フォルダ・Dockのラベルを透明にします。</string>
+
+    <string name="icon_shape_title">アイコン形状</string>
+    <string name="icon_shape_summary">SYSTEMを選ぶと標準マスクに戻ります。形状変更後はアイコンキャッシュの消去を推奨します。</string>
+
+    <string name="folder_preview_3x3_title">フォルダアイコンを3×3表示</string>
+    <string name="folder_preview_3x3_summary">ランチャーのフォルダアイコンを3×3（最大9個）で表示します。開いたフォルダ内は4×4（最大16個）で左上から整列します。</string>
+
+    <string name="section_layout">ホーム画面グリッド</string>
+    <string name="root_required_title">root権限が必要です</string>
+    <string name="root_required_message">設定の反映、ランチャーの再起動、フック対象の取得には、このアプリへのroot権限が必要です。\n\nKernelSU / SukiSU / Magiskの管理アプリで本アプリ（io.github.devola_sun.motorolatweak）のスーパーユーザー権限を許可してから、「再確認」を押してください。\n\n許可済みでも表示される場合は、本アプリを終了して開き直してください。</string>
+    <string name="root_required_retry">再確認</string>
+    <string name="layout_summary">行数・列数・Dockアイコン数は4〜10です。</string>
+    <string name="grid_rows_title">デスクトップ行数</string>
+    <string name="grid_columns_title">デスクトップ列数</string>
+    <string name="square_grid_cells_title">グリッドのセルを正方形にする</string>
+    <string name="square_grid_cells_summary">ホーム画面の1マスを縦横比1:1にし、余白を上下・左右に均等配分します。</string>
+    <string name="dock_icons_title">Dockアイコン数</string>
+
+    <!-- SystemUI -->
+    <string name="section_systemui_title">ステータスバー</string>
+    <string name="pref_sb_hide_notification_icons_title">通知アイコンを非表示</string>
+    <string name="pref_sb_hide_notification_icons_desc">ステータスバーの通知アイコンだけを隠します。通知センターでは引き続き通知を確認できます。変更後はSystemUIを再起動してください。</string>
+    <string name="feature_scope_inactive">LSPosedスコープが無効</string>
+    <string name="section_launcher_widgets">ウィジェット</string>
+    <string name="section_framework_multitasking">マルチタスク</string>
+    <string name="section_framework_system">システム動作</string>
+    <string name="section_control_center_title">コントロールセンター</string>
+    <string name="pref_cc_compact_layout_title">再生カードを上段に配置</string>
+    <string name="pref_cc_compact_layout_desc">通信カードの右に正方形の再生カードを配置し、その下に左：明るさ・右：音量のスライダーを並べます。左下は上段にフラッシュライト・自動回転、下段に2タイル幅のおやすみ時間モードを配置します。</string>
+    <string name="pref_cc_compact_layout_hint">LSPosedのSystemUIスコープが必要です。縦画面・テーブルモードが対象で、通信カードの2×2設定はSystemUIの項目で変更できます。</string>
+    <string name="systemui_hint">ステータスバー設定はSystemUIの再起動後に反映されます。</string>
+
+    <string name="pref_sb_show_seconds_title">時計の秒数を表示する</string>
+    <string name="pref_sb_show_seconds_desc">ステータスバー時計に秒（hh:mm:ss）を表示します。</string>
+    <string name="pref_sb_hide_battery_percent_title">バッテリーパーセントを非表示</string>
+    <string name="pref_sb_hide_battery_percent_desc">残量（%）を隠し、バッテリーアイコンのみ表示します。</string>
+    <string name="pref_sb_hide_volte_title">VoLTE / VoWiFi / NFC アイコンを隠す</string>
+    <string name="pref_sb_hide_volte_desc">VoLTE・HD通話・VoWiFi・NFC・デュアルSIM表示を非表示化します。</string>
+    <string name="pref_sb_ios_icons_title">iOS風アイコンを適用（Wi-Fi / 電波）</string>
+    <string name="pref_sb_ios_icons_desc">Wi-Fiを扇型、電波を4本バーのiOSスタイルに差し替えます。</string>
+    <string name="pref_sb_custom_padding_title">razr fold 最適化パディングを適用</string>
+    <string name="pref_sb_custom_padding_desc">メイン画面（パンチホール）とカバー画面の余白を調整します。</string>
+
+    <!-- Battery -->
+    <string name="section_battery_title">バッテリー</string>
+    <string name="battery_group_display">表示</string>
+    <string name="battery_group_charging">充電と温度</string>
+    <string name="battery_hint">ステータスバーの表示はSystemUI再起動、充電制御は端末再起動後に反映されます。</string>
+    <string name="battery_icon_style_title">バッテリーアイコン</string>
+    <string name="battery_icon_style_summary">ステータスバーのアイコン形状を変更します。</string>
+    <string name="battery_icon_style_system">システム既定</string>
+    <string name="battery_icon_style_circle">サークル</string>
+    <string name="battery_icon_style_pill">ピル</string>
+    <string name="battery_icon_style_hidden">非表示</string>
+    <string name="battery_percent_style_title">バッテリー残量（％）の表示</string>
+    <string name="battery_percent_style_summary">常時表示・非表示・アイコン内表示を切り替えます。「アイコン内」はピル形状で描画されます。</string>
+    <string name="battery_percent_style_system">システム既定</string>
+    <string name="battery_percent_style_always">常に表示</string>
+    <string name="battery_percent_style_hidden">非表示</string>
+    <string name="battery_percent_style_in_icon">アイコン内に表示</string>
+    <string name="battery_charge_limit_title">80%での充電停止を有効化</string>
+    <string name="battery_charge_limit_desc">Motorolaのアダプティブ充電機構を使い、指定した残量で充電を停止します。</string>
+    <string name="battery_charge_limit_value_title">充電停止しきい値</string>
+    <string name="battery_charge_limit_value_desc">60〜100%の範囲で指定します。Motorolaの充電制御が利用できない機種では適用されません。</string>
+    <string name="battery_charge_limit_value_format">%1$d%%</string>
+    <string name="battery_disable_overheat_title">バッテリー温度制御を削除</string>
+    <string name="battery_disable_overheat_desc">高温時のバッテリー過熱シャットダウンを無効化します。自己責任で使用してください。</string>
+    <string name="battery_reboot_hint">充電制御・温度制御は system_server の設定のため、変更後に端末を再起動してください。</string>
+
+    <string name="section_screenshot_title">スクリーンショット</string>
+    <string name="disable_flag_secure_title">FLAG_SECURE無効化 (スクリーンショット許可)</string>
+    <string name="disable_flag_secure_desc">FLAG_SECURE を無視し、保護された画面もスクリーンショット・画面録画できるようにします。</string>
+    <string name="disable_flag_secure_warning">セキュリティ保護された画面（銀行アプリなど）も撮影可能になります。必要なときだけオンにしてください。</string>
+
+    <string name="section_framework_title">システムフレームワーク (System Framework)</string>
+    <string name="restart_menu_title">再起動メニュー</string>
+    <string name="restart_menu_launcher">ランチャー再起動</string>
+    <string name="restart_menu_systemui">SystemUI再起動</string>
+    <string name="restart_menu_soft_reboot">ソフトリブート (Zygote)</string>
+    <string name="restart_menu_device">端末再起動</string>
+    <string name="restart_menu_clear_cache">アイコンキャッシュ消去 &amp; 再起動</string>
+    <string name="status_rebooting">端末を再起動しています…</string>
+    <string name="pref_corepatch_bypass_signatures_title">署名検証バイパス</string>
+    <string name="pref_corepatch_bypass_signatures_desc">異なる署名を持つAPKでの上書きインストールを許可します</string>
+    <string name="pref_disable_camera_sound_title">カメラのシャッター音を無効化</string>
+    <string name="pref_disable_camera_sound_desc">日本地域や日本SIMを挿入したときに有効になるシャッター音を無効にします。</string>
+    <string name="pref_corepatch_allow_downgrade_title">ダウングレード許可</string>
+    <string name="pref_corepatch_allow_downgrade_desc">バージョンが低いAPKへの上書きインストールを許可します</string>
+    <string name="pref_corepatch_bypass_digest_title">破損/テスト署名チェックのスキップ</string>
+    <string name="pref_corepatch_bypass_digest_desc">ダイジェスト検証エラーを無視してインストールします</string>
+    <string name="corepatch_reboot_note">※ システムフレームワークの設定変更を反映するには、端末の再起動またはソフトリブート（Zygote再起動）が必要です</string>
+    <string name="pref_safe_mode_title">セーフモード（非対応デバイス保護）</string>
+    <string name="pref_safe_mode_desc">razr fold 以外のデバイスでフラグ有効時のクラッシュ・ブートループを回避します。エラーログは /sdcard/Download/Errorlog に強制出力されます。</string>
+    <string name="status_safe_mode_log">エラーログを /sdcard/Download/Errorlog に出力しました</string>
+    <string name="button_soft_reboot">ソフトリブート（反映）</string>
+    <string name="status_soft_rebooting">ソフトリブートを実行しています…</string>
+
+    <string name="pref_cc_swap_sliders_title">音量・明るさスライダーの左右反転</string>
+    <string name="pref_cc_swap_sliders_desc">左：明るさ、右：音量へ反転し、高さを同期します。</string>
+    <string name="pref_cc_ios_connectivity_title">通信カードを iOS 15 風 2×2 に変更</string>
+    <string name="pref_cc_liquid_glass_title">コントロールセンターをリキッドグラス調にする</string>
+    <string name="pref_cc_background_blur_title">通知・コントロールセンター・フォルダの背景ブラー</string>
+    <string name="pref_cc_background_blur_desc" formatted="false">通知・コントロールセンターと開いたフォルダの背景に、標準のブラーを同じ割合で適用します。100%は標準、0%はブラーなし。リキッドグラスのON/OFFとは独立しています。フォルダは次に開いたときに反映されます。</string>
+    <string name="pref_cc_liquid_glass_desc">通知カードと共通の背景ブラー・透け感・縁の反射を適用します。スイッチやスライダーのサイズ・配置・操作は変更しません。通知カードのブラー設定とは独立して動作します。</string>
+    <string name="pref_cc_liquid_glass_hint">初期状態はOFFです。端末でブラーが無効の場合は半透明のガラス表現になります。</string>
+    <string name="pref_cc_ios_connectivity_desc">Wi-Fi・データ・Bluetoothに機内モードを加えた2×2グリッドにします。</string>
+
+    <!-- Status bar element order -->
+    <string name="section_status_bar_order_title">ステータスバーの並び替え</string>
+    <string name="status_bar_order_summary">長押ししてドラッグすると順番を変更できます。⇄ボタンで左右のグループへ移動します。</string>
+    <string name="status_bar_order_left">左側</string>
+    <string name="status_bar_order_right">右側</string>
+    <string name="status_bar_order_hint">変更後は「SystemUIを再起動して反映」を押してください。</string>
+    <string name="status_bar_order_move">反対側へ移動</string>
+    <string name="status_bar_order_reset">既定の並びに戻す</string>
+    <string name="status_bar_element_clock">時計</string>
+    <string name="status_bar_element_ongoing">進行中アクティビティ</string>
+    <string name="status_bar_element_notifications">通知アイコン</string>
+    <string name="status_bar_element_user_switcher">ユーザーアイコン</string>
+    <string name="status_bar_element_wifi">Wi-Fi</string>
+    <string name="status_bar_element_mobile">電波（モバイル）</string>
+    <string name="status_bar_element_battery">バッテリー</string>
+    <string name="status_bar_element_system_icons">ステータスアイコン（Wi-Fi / 電波 / バッテリー）</string>
+
+    <!-- Maintenance and backup -->
+    <string name="restart_button">ランチャーを再起動して反映</string>
+    <string name="clear_cache_button">アイコンキャッシュを消去</string>
+    <string name="restart_systemui_button">SystemUIを再起動して反映</string>
+    <string name="restart_device_button">端末を再起動して反映</string>
+    <string name="status_restarting_systemui">SystemUIを再起動しています…</string>
+
+    <string name="section_backup_title">ランチャーレイアウト</string>
+    <string name="backup_section_title">ランチャーレイアウトのバックアップ</string>
+    <string name="backup_section_desc">ホーム画面・Dock・フォルダ構成を保存します。復元時はランチャーを停止してデータベースを置き換えます。</string>
+    <string name="backup_button">現在のレイアウトをバックアップ</string>
+    <string name="restore_button">選択したバックアップを復元</string>
+    <string name="backup_select_hint">復元するバックアップを選択してください。</string>
+    <string name="backup_empty">バックアップはまだありません</string>
+    <string name="backup_none_selected">バックアップが選択されていません。</string>
+    <string name="status_backing_up">ランチャーレイアウトをバックアップしています…</string>
+    <string name="status_restoring">ランチャーレイアウトを復元しています…</string>
+    <string name="status_backup_success">ランチャーレイアウトのバックアップを作成しました。</string>
+    <string name="status_restore_success">ランチャーレイアウトを復元しました。</string>
+
+    <string name="section_actions_title">メンテナンス</string>
+    <string name="section_info_title">モジュール情報</string>
+    <string name="about_scope_body">LSPosed スコープ\n• com.motorola.launcher3\n• com.android.systemui\n• android</string>
+    <string name="about_restart_body">初回インストール後とモジュール更新後は端末を再起動してください。設定変更後は各再起動ボタンを使用します。</string>
+    <string name="about_credits_title">クレジット / ライセンス</string>
+    <string name="about_credits_body">MockingBatwing © 2026 Devola-Sun\n\n使用OSS（敬称略）\n• YukiHookAPI 1.3.2 — Apache License 2.0 © HighCapable\n• KavaRef — Apache License 2.0 © HighCapable\n• AndroidX / AppCompat — Apache License 2.0 © The Android Open Source Project\n• LSPosed Framework — GPLv3 © LSPosed\n\nMockingBatwing 本体は GPLv3 ライセンスの下で提供されます。\n無償でご利用いただけます。</string>
+
+    <string name="status_idle">設定を変更したら「ランチャーを再起動して反映」を押してください。</string>
+    <string name="status_restarting">ランチャーを再起動しています…</string>
+    <string name="status_clearing_cache">形状変更を反映するため、アイコンキャッシュを消去してランチャーを再起動しています…</string>
+    <string name="status_success">完了しました。ランチャーを確認してください。</string>
+    <string name="status_failed">失敗しました: %1$s</string>
+    <string name="status_root_unavailable">Root（su）が利用できません。</string>
+
+    <string name="section_lock_clock_title">ロック画面の時計</string>
+    <string name="pref_lock_clock_size_title">時計の拡大率</string>
+    <string name="pref_lock_clock_size_desc">100〜200％を1％刻みで調整できます。100％で標準サイズに戻ります。「大きな時計を維持」やリキッドガラスとは独立して動作し、AOD（常時表示）は拡大しません。拡大率や時計スタイルによっては、表示の欠けや通知・ウィジェットとの重なりが生じる場合があります。</string>
+    <string name="pref_lock_clock_liquid_glass_title">時計をリキッドガラス調にする</string>
+    <string name="pref_lock_clock_liquid_glass_desc">時計の数字に透け感・グラデーション・縁の反射を加えます。壁紙の実際の屈折やブラーは行いません。時計の大きさ・フォント・位置は変更せず、「大きな時計を維持」とは独立して動作します。オフ・AOD（常時表示）では標準描画に戻ります。一部の時計スタイルには対応していません。</string>
+    <string name="section_notification_media_title">通知・メディアカード</string>
+    <string name="pref_media_artwork_light_brightness_title">ジャケットの明るさをライトモードに固定</string>
+    <string name="pref_media_artwork_light_brightness_desc">ロック画面・通知センター・コントロールセンター・Dynamic Island風の再生カードで、テーマによるジャケットの暗色化を抑えます。背景や操作ボタンのテーマは変更しません。オフで標準の表示に戻します。</string>
+    <string name="pref_lock_media_compact_title">再生カードをコンパクト化</string>
+    <string name="pref_lock_media_compact_desc">ロック画面・通知センターと、Dynamic Island風の通知から開く再生カードを共通のコンパクト表示にします。上段にジャケットと曲情報、中段に左右の時間表示と薄い背景トラック付きの直線シークバー、下段に白い再生操作と出力先ボタンを配置します。既存のプレイヤーをそのまま使い、追加操作は再生アプリが提供するものだけ表示します。背景のリキッドグラス設定は維持し、コントロールセンターは変更しません。オフで元に戻します。</string>
+    <string name="pref_lock_icon_above_clock_title">時計の上に白い南京錠を配置</string>
+    <string name="pref_lock_icon_above_clock_desc">時計の上に白い塗りつぶしの南京錠を描画し、画面下部の既存ロックアイコンを非表示にします。施錠・解錠状態に連動します。上部の南京錠は表示専用です。常時表示画面は変更せず、オフで下部の標準表示に戻します。</string>
+    <string name="pref_notification_media_frost_title">リキッドグラス表示</string>
+    <string name="pref_notification_keep_silent_visible_title">サイレント通知を格納しない</string>
+    <string name="pref_notification_keep_silent_visible_desc">通知センターでサイレント通知をアイコンだけのバーに格納せず、カードとして表示します。通知音・バイブレーション・重要度は変更しません。オフで標準動作に戻します。</string>
+    <string name="pref_notification_media_frost_desc">通知とロック画面の再生カードを、透明感のある背景と繊細な縁の反射でリキッドグラス調にします。コントロールセンターの再生カードは背景ブラーを標準のままにし、配置・サイズのカスタマイズは維持します。通知の位置や通知センターの一覧表示は変更しません。オフにすると背景を標準表示に戻します。</string>
+    <string name="notification_media_frost_hint">LSPosedのSystemUIスコープが必要です。通知の操作・非表示設定は純正に従います。TalkBackのタッチガイド中は重ね表示を使いません。ブラー非対応・省電力時は半透明の背景と縁取りで代替します。ROMによっては未対応です。</string>
+    <string name="pref_lock_keep_large_clock_title">大きな時計を維持（試験的）</string>
+    <string name="pref_lock_keep_large_clock_desc">通知やメディア再生時も大きな時計を維持し、ロック画面の通知を下部のスタック表示に変更します。2件以上は縦スクロールで確認できます。オフにすると時計と通知位置を標準に戻します。通知センターの配置は変更しません。</string>
+    <string name="lock_clock_hint">通知位置の変更とスタック表示はこのトグルに連動します。背景は「リキッドグラス表示」で別に変更できます。TalkBackのタッチガイド中は通常の一覧を使用します。ROMによっては未対応で、時計・ウィジェットとの重なりや操作は実機確認が必要です。</string>
+    <string name="section_lock_shortcuts_title">ロック画面のショートカット</string>
+    <string name="pref_lock_shortcut_blur_title">ショートカットの背景をリキッドグラスにする</string>
+    <string name="pref_lock_edge_camera_title">右端スワイプでカメラを起動</string>
+    <string name="pref_lock_edge_camera_desc">ロック画面の右端から左へスワイプすると、ロック画面対応のカメラを起動します。</string>
+    <string name="pref_lock_shortcut_blur_desc">ロック画面の左下・右下のボタンの背景に、透明感と縁の反射を加えます。時計下の本体・Bluetoothデバイスのバッテリー表示は標準の背景になります。通知・再生カードの設定とは独立して動作し、ボタンのアイコンはぼかしません。オフにするとボタンも標準の背景に戻ります。</string>
+    <string name="pref_lock_shortcut_size_title">ショートカットのサイズ</string>
+    <string name="pref_lock_shortcut_size_desc">左右共通。100%は標準サイズです。ボタンとアイコン、タッチ領域を拡大します。</string>
+    <string name="lock_shortcut_hint">ブラー非対応・省電力時は通知カードと同じ半透明の背景と縁取りで代替します。</string>
+
+    <!-- Language -->
+    <string name="section_language_title">言語 / Language</string>
+    <string name="pref_language_title">表示言語</string>
+    <string name="pref_language_desc">アプリの表示言語を切り替えます。変更は即時反映されます。</string>
+    <string name="language_ja">日本語</string>
+    <string name="language_en">English</string>
+    <string name="language_zh_cn">简体中文（中国大陆）</string>
+    <string name="language_ru">Русский</string>
+    <string name="section_lock_pin_title">ロック画面のPIN入力</string>
+    <string name="pref_lock_pin_auto_confirm_title">指定桁数で自動確定</string>
+    <string name="pref_lock_pin_auto_confirm_desc">数字の端末ロックPINの決定ボタンを非表示にし、指定桁数を入力したときだけ自動で認証します。オフで標準動作に戻します。</string>
+    <string name="pref_lock_pin_length_title">自動確定するPINの桁数</string>
+    <string name="lock_pin_length_format">%1$d桁</string>
+    <string name="lock_pin_hint">必ず現在のPINと同じ桁数（4〜16桁）を選んでください。PIN自体は変更しません。SIM PIN・英数字パスワードは対象外です。端末から取得した桁数が設定値と異なる場合は標準動作を維持します。桁数を取得できない場合は指定値を使うため、誤った桁数を選ぶと認証に失敗します。その場合はオフに戻し、下のボタンで反映してください。認証失敗の回数制限・待機時間は変わりません。</string>
+    <string name="section_moto_widget_title">Motoウィジェット</string>
+    <string name="feature_moto_widget_package">com.motorola.timeweatherwidget</string>
+    <string name="page_moto_widget_subtitle">ホーム画面のMotoウィジェットの時計・日付・天気をカスタマイズ</string>
+    <string name="moto_widget_clock_liquid_glass_title">時計・日付・天気をリキッドグラス調にする</string>
+    <string name="moto_widget_clock_liquid_glass_summary">ホーム画面のMotoウィジェットの時計・日付・天気アイコンと説明・気温・都市名などに、透け感・グラデーション・縁の反射を加えます。初期状態はオフ。大きさや配置、背景、ロック画面の時計は変更しません。壁紙の実際の屈折やブラーは行いません。オフで標準描画に戻ります。LSPosedの com.motorola.launcher3 スコープが必要です。表示部分を識別できないスタイルは標準表示を維持します。</string>
+    <string name="restart_moto_widget_button">Motoウィジェットとランチャーを再起動して反映</string>
+    <string name="status_restarting_moto_widget">Motoウィジェットとランチャーを再起動しています…</string>
+</resources>

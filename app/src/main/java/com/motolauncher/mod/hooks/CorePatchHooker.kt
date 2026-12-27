@@ -496,7 +496,7 @@ object CorePatchHooker : YukiBaseHooker() {
         }.onFailure { ErrorLogger.log(TAG, "CorePatch: could not hook $className#$methodName", it) }
     }
 
-    /** 1. 署名不一致バイパス: always report "signatures match". */
+    /** 1. Signature mismatch bypass: always report "signatures match". */
     private fun hookSignatureBypass() {
         val utils = "com.android.server.pm.PackageManagerServiceUtils"
 
@@ -529,7 +529,7 @@ object CorePatchHooker : YukiBaseHooker() {
         }
     }
 
-    /** 2. ダウングレード制限バイパス: never fail the version check. */
+    /** 2. Downgrade restriction bypass: never fail the version check. */
     private fun hookDowngradeBypass() {
         forceValue(
             "com.android.server.pm.InstallPackageHelper",
@@ -552,7 +552,7 @@ object CorePatchHooker : YukiBaseHooker() {
         )
     }
 
-    /** 3. 破損/テスト署名チェックのスキップ: ignore digest verification errors. */
+    /** 3. Skip corrupt/test-signature checks: ignore digest verification errors. */
     private fun hookDigestBypass() {
         val utils = "com.android.server.pm.PackageManagerServiceUtils"
         forceValue(utils, "verifySignatures", { bypassDigest || bypassSignatures }, true)
